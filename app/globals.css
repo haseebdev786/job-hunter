@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f8fbff;
+  --fg: #102a43;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--fg);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(43, 108, 176, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(47, 133, 90, 0.15), transparent 45%),
+    linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+.workspace-shell {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: minmax(240px, 290px) minmax(0, 1fr) minmax(280px, 390px);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-shell.workspace-shell-wide {
+  grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+}
+
+.workspace-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.workspace-center {
+  min-width: 0;
+  min-height: 0;
+}
+
+.workspace-right {
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 1200px) {
+  .workspace-shell {
+    grid-template-columns: 250px minmax(0, 1fr);
+    overflow: auto;
+  }
+
+  .workspace-right {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace-shell {
+    grid-template-columns: 1fr;
+    overflow: auto;
+    height: auto;
+  }
+
+  .workspace-left,
+  .workspace-right {
+    min-height: 0;
+  }
+}
+
+.panel {
+  @apply rounded-2xl border border-white/70 bg-white/80 shadow-soft backdrop-blur;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+@keyframes previewDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelMerge {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.preview-popover {
+  animation: previewDropIn 360ms cubic-bezier(0.22, 0.8, 0.25, 1) both;
+  transform-origin: top center;
+}
+
+.right-panel-enter {
+  animation: panelEnter 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.right-panel-merge {
+  animation: panelMerge 460ms cubic-bezier(0.18, 0.85, 0.25, 1) both;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
